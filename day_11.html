@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .main{
+            background-color: palevioletred;
+            height:80vh;
+            width:50vw;
+            text-align: left;
+            padding:2vh;
+            margin-left:10vw;
+            border-radius: 30px;
+            font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif ;
+            font-size: x-large;
+        }
+        .main button{
+            background-color: aqua;
+            color:black;
+            font-size: x-large;
+            height:50px;
+            width:150px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+    <form onsubmit="return formSubmit()">
+        <center><h3>
+            Responsive Form
+        </h3></center>
+        <label>Enter your Name:</label>
+        <input type="text" id ="username" required style="height:25px;border-radius: 5px;"><br>
+        <span style="color:red;" id="msg1"></span><br><br>
+        <label>Enter your Number:</label>
+        <input type="number" id="usernumber"style="height:25px;border-radius: 5px;"><br>
+         <span style="color:red;" id="msg2"></span><br><br>
+        <label>Enter your Email:</label>  
+        <input type="email" id="useremail" style="height:25px;border-radius: 5px;"> <br>    
+        <span style="color:red;" id="msg3"></span><br><br>
+         <button>Submit</button><br>
+    </form>
+    </div>
+</body>
+<script>
+    function formSubmit(){
+        let User=document.getElementById("username").value;
+        let No=document.getElementById("usernumber").value;
+        let email=document.getElementById("useremail").value;
+        if(User=="")
+            {
+                document.getElementById("msg1").innerHTML="Please enter your name";
+                return false;
+            }
+            else{
+                document.getElementById("msg1").innerHTML="";
+            }
+            if(isNaN(No))// Not a number
+            {
+                document.getElementById("msg2").innerHTML="Please enter valid Number";
+                return false;
+            }
+            else if(No=="")
+            {
+                document.getElementById("msg2").innerHTML="Please enter your Number";
+                return false;
+            }
+            else{
+                document.getElementById("msg2").innerHTML="";
+            }
+            if(email=="")
+            {
+                document.getElementById("msg3").innerHTML="Please enter your email";
+                return false;
+            }
+            else{
+                document.getElementById("msg3").innerHTML="";
+            }
+            alert("Form Submitted Successfully");
+            return true;
+    }
+</script>
+</html>
